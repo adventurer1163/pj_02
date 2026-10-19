@@ -38,7 +38,7 @@ class MyApp():
             log_file = log_dir / f"log_{timestamp}.log"
             file_handler = logging.FileHandler(log_file, "a", encoding="utf-8", delay=True)
         else:
-            log_file = log_dir / f"log.log"
+            log_file = log_dir / "log.log"
             file_handler = logging.FileHandler(log_file, "w", encoding="utf-8", delay=True)
         formatter = logging.Formatter(
             "[%(asctime)s][%(levelname)s][%(name)s] %(message)s (%(filename)s:%(funcName)s:%(lineno)d)",
