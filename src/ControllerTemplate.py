@@ -127,7 +127,7 @@ class ControllerTemplate():
             try:
                 self.active_view_models[tmp] = self.view_model_map[tmp](self.work_dir, self.logger_name, target)
             except Exception:
-                self.logger.exception(f"Activate {target[0]} failed")
+                self.logger.exception(f"Activate {tmp} failed")
         return self.active_view_models.get(tmp, None)
 
     def _check_model_is_ready(self, target: str) -> bool:
