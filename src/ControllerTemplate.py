@@ -75,7 +75,7 @@ class ControllerTemplate():
             try:
                 self.input_queue.put(("P", key))
             except Exception:
-                self.logger.debug("Unexcepted error")
+                self.logger.debug("Unexpected error")
 
     def _on_release(self, key) -> None:
         """偵測放開按鍵"""
@@ -84,7 +84,7 @@ class ControllerTemplate():
             try:
                 self.input_queue.put(("R", key))
             except Exception:
-                self.logger.debug("Unexcepted error")
+                self.logger.debug("Unexpected error")
 
     def _get_active_window_pid(self) -> int|None:
         """偵測視窗PID"""
