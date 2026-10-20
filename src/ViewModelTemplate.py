@@ -102,7 +102,7 @@ class ViewModelTemplate():
                         for item in self.function_menu.values():
                             item.is_active = False
                         self.edit_mode = True
-                    elif current_command in [f"cmd_{key}" for key in ["up", "down", "right", "left"]]:
+                    elif current_command in [f"cmd_{key}" for key in ["up", "down", "left", "right"]]:
                         self.system_message = "Coming soon"
                     else:
                         message = f"Unexpected command: {request.current_command}"

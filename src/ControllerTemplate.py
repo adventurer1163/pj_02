@@ -113,22 +113,22 @@ class ControllerTemplate():
 
     def _activate_view_model(self, target: tuple[str, str]):
         """啟動 ViewModel"""
-        tmp = target[0]
-        if tmp in self.view_model_map and tmp not in self.active_view_models:
-            if tmp in self.di_models:
-                for model in self.di_models[tmp].keys():
-                    if not self.di_models[tmp][model] and not self._activate_model(model):
+        view_model = target[0]
+        if view_model in self.view_model_map and view_model not in self.active_view_models:
+            if view_model in self.di_models:
+                for model in self.di_models[view_model].keys():
+                    if not self.di_models[view_model][model] and not self._activate_model(model):
                         return None
                 try:
-                    self.active_view_models[tmp] = self.view_model_map[tmp](self.work_dir, self.logger_name, target, self.di_models[tmp])
+                    self.active_view_models[view_model] = self.view_model_map[view_model](self.work_dir, self.logger_name, target, self.di_models[view_model])
                 except Exception:
-                    self.logger.exception(f"Activate {tmp} failed")
+                    self.logger.exception(f"Activate {view_model} failed")
         else:
             try:
-                self.active_view_models[tmp] = self.view_model_map[tmp](self.work_dir, self.logger_name, target)
+                self.active_view_models[view_model] = self.view_model_map[view_model](self.work_dir, self.logger_name, target)
             except Exception:
-                self.logger.exception(f"Activate {tmp} failed")
-        return self.active_view_models.get(tmp, None)
+                self.logger.exception(f"Activate {view_model} failed")
+        return self.active_view_models.get(view_model, None)
 
     def _check_model_is_ready(self, target: str) -> bool:
         if target in self.active_models and self.active_models[target].is_ready:

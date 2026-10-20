@@ -72,30 +72,30 @@ class ViewTemplate():
             current_width = 0
             safe_cut_index = 0
             safe_cut_width = 0
-            limit_text_width = target_width - 3
+            limit_width = target_width - 3
             if reverse:
                 text = text[::-1]
                 for i, char in enumerate(text):
                     char_width = 2 if unicodedata.east_asian_width(char) in ("F", "W") else 1
-                    if current_width + char_width <= limit_text_width:
+                    if current_width + char_width <= limit_width:
                         safe_cut_index = i + 1
                         safe_cut_width = current_width + current_width
                     if current_width + char_width > target_width:
-                        truncated = text[:safe_cut_index]
+                        truncated_text = text[:safe_cut_index]
                         pad = target_width - (safe_cut_width + 3)
-                        return f"{' ' * pad}...{truncated[::-1]}"
+                        return f"{' ' * pad}...{truncated_text[::-1]}"
                     current_width += char_width
                 return f"{text[::-1]}{' ' * (target_width - current_width)}"
             else:
                 for i, char in enumerate(text):
                     char_width = 2 if unicodedata.east_asian_width(char) in ("F", "W") else 1
-                    if current_width + char_width <= limit_text_width:
+                    if current_width + char_width <= limit_width:
                         safe_cut_index = i + 1
                         safe_cut_width = current_width + char_width
                     if current_width + char_width > target_width:
-                        truncated = text[:safe_cut_index]
+                        truncated_text = text[:safe_cut_index]
                         pad = target_width - (safe_cut_width + 3)
-                        return f"{truncated}...{' ' * pad}"
+                        return f"{truncated_text}...{' ' * pad}"
                     current_width += char_width
                 return f"{text}{' ' * (target_width - current_width)}"
         else:
@@ -106,17 +106,17 @@ class ViewTemplate():
             current_width = 0
             safe_cut_index = 0
             safe_cut_width = 0
-            limit_text_width = target_width - 3
+            limit_width = target_width - 3
             text = text[::-1]
             for i, char in enumerate(text):
                 char_width = 2 if unicodedata.east_asian_width(char) in ("F", "W") else 1
-                if current_width + char_width <= limit_text_width:
+                if current_width + char_width <= limit_width:
                     safe_cut_index = i + 1
                     safe_cut_width = current_width + char_width
                 if current_width + char_width > target_width:
-                    truncated = text[:safe_cut_index]
+                    truncated_text = text[:safe_cut_index]
                     pad = target_width - (safe_cut_width + 3)
-                    return f"{' ' * pad}...{truncated[::-1]}"
+                    return f"{' ' * pad}...{truncated_text[::-1]}"
             return f"{text[::-1]}"
         else:
             return text
