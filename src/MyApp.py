@@ -7,10 +7,13 @@ Python: 3.12.13
 import ctypes
 import logging
 import queue
+import time
 from datetime import datetime
 from logging.handlers import QueueListener, QueueHandler
 from pathlib import Path
 from typing import Self
+
+from src.Catalogs import Catalogs
 
 class MyApp():
     def __init__(self, work_dir: Path, base_pid: int) -> None:
@@ -62,6 +65,48 @@ class MyApp():
             kernel32.GetConsoleMode(hOut, ctypes.byref(mode))
             mode.value |= 0x0004
             kernel32.SetConsoleMode(hOut, mode)
+
+    def engine(self) -> None:
+        """Fixed Timestep Loop"""
+        current_controller = Catalogs.ControllerCatalog.TestController.value
+        while current_controller:
+            if current_controller == Catalogs.ControllerCatalog.TestController.value:
+                try:
+                    from src.TestController import TestController
+                    with TestController(self.work_dir, self.base_pid, self.logger.name) as controller:
+                        if controller.is_ready:
+                            tps = controller.get_tps()
+                            fps = controller.get_fps()
+                        if controller.is_ready:
+                            tick_interval = int(1e9) // tps
+                            frame_interval = int(1e9) // fps
+                            last_tick_at = time.time_ns()
+                            last_frame_at = last_tick_at
+                            accumulator = 0
+                            while controller.is_ready:
+                                current_time = time.time_ns()
+                                dt = current_time - last_tick_at
+                                last_tick_at = current_time
+                                accumulator += dt
+                                while controller.is_ready and accumulator >= tick_interval:
+                                    controller.tick()
+                                    accumulator -= tick_interval
+                                if controller.should_render and (current_time - last_frame_at) >= frame_interval:
+                                    controller.frame()
+                                    last_frame_at = current_time
+                                next_event_at = tick_interval - accumulator
+                                next_event_at = min(next_event_at, frame_interval - (current_time - last_frame_at)) if controller.should_render else next_event_at
+                                if controller.is_ready and next_event_at > int(2e6):
+                                    sleep_time = max(0, (next_event_at - int(1e6)) / 1e9)
+                                    time.sleep(sleep_time)
+                except ImportError:
+                    self.logger.exception(f"Import {current_controller} failed")
+                except Exception:
+                    self.logger.exception(f"Unexpected error in {current_controller}")
+                finally:
+                    current_controller = ""
+            else:
+                current_controller = ""
 
 if __name__ == "__main__":
     pass

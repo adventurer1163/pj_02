@@ -28,7 +28,7 @@ if __name__ == "__main__":
         try:
             from src.MyApp import MyApp
             with MyApp(work_dir, base_pid) as app:
-                pass
+                app.engine()
         except Exception:
             traceback.print_exc()
             input("MyApp run failed, press [Enter] to exit.")

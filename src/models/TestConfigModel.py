@@ -46,7 +46,7 @@ class TestConfigModel():
             except ValidationError as e:
                 self.logger.warning("Config validate failed")
                 self.logger.info("Reset config to defaults")
-            self._save_config
+            self._save_config()
         except FileNotFoundError as e:
             self.logger.warning(f"Config does not found: {e}")
             self.logger.info("Build config with defaults")
