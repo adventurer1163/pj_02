@@ -59,13 +59,13 @@ class ViewTemplate():
 
     def _format_sections(self, sections: list[list[str]]) -> list[str]:
         tmp = "=" * (self.max_text_width + 4)
-        new_sections = [f"\033[H{tmp}"]
+        formatted_sections = [f"\033[H{tmp}"]
         for i in range(0, len(sections) - 1):
             for line in sections[i]:
-                new_sections.append(f"| {self._truncate_and_pad(line, self.max_text_width)} |")
-            new_sections.append(tmp)
-        new_sections.extend(sections[-1])
-        return new_sections
+                formatted_sections.append(f"| {self._truncate_and_pad(line, self.max_text_width)} |")
+            formatted_sections.append(tmp)
+        formatted_sections.extend(sections[-1])
+        return formatted_sections
 
     def _truncate_and_pad(self, text: str, target_width: int, reverse: bool=False) -> str:
         if text:
