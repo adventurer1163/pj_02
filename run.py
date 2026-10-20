@@ -26,7 +26,9 @@ if __name__ == "__main__":
         if tmp not in sys.path:
             sys.path.insert(0, tmp)
         try:
-            pass
+            from src.MyApp import MyApp
+            with MyApp(work_dir, base_pid) as app:
+                app.engine()
         except Exception:
             traceback.print_exc()
             input("MyApp run failed, press [Enter] to exit.")
