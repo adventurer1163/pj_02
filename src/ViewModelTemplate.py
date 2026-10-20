@@ -36,7 +36,7 @@ class ViewModelTemplate():
 
     def __exit__(self, exc_type, exc, tb) -> None:
         try:
-            pass
+            self.current_view.__exit__(exc_type, exc, tb)
         except Exception as e:
             self.logger.warning(f"Close {self.current_view_model[1]} failed: {e}")
         self.is_ready = False
