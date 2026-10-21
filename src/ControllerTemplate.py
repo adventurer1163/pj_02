@@ -37,12 +37,12 @@ class ControllerTemplate():
             try:
                 self.active_models[model].__exit__(exc_type, exc, tb)
             except Exception as e:
-                self.logger.warning(f"Close {model} failed: {e}")
+                self.logger.warning(f"Exit {model} failed: {e}")
         for view_model in self.active_view_models.keys():
             try:
                 self.active_view_models[view_model].__exit__(exc_type, exc, tb)
             except Exception as e:
-                self.logger.warning(f"Close {view_model} failed: {e}")
+                self.logger.warning(f"Exit {view_model} failed: {e}")
         kernel32 = ctypes.windll.kernel32
         hStdin = kernel32.GetStdHandle(-10)
         kernel32.FlushConsoleInputBuffer(hStdin)

@@ -130,34 +130,33 @@ class TestController(ControllerTemplate):
                 edit_mode = self.edit_mode,
                 current_command = self.current_command
             )
-            response = self.active_view_models[current_view_model].tick_router(request)
+            response = self.active_view_models[current_view_model].tick(request)
             if self._check_view_model_is_ready(current_view_model):
                 self.edit_mode = response.edit_mode
                 if self.edit_mode:
                     self.input_buffer = response.input_buffer
-                next_view_model = response.next_view_model
-                if next_view_model != self.current_view_model:
-                    tmp = next_view_model[0]
-                    if tmp == Catalogs.ViewModelCatalog.Quit.value[0]:
+                if response.next_view_model != self.current_view_model:
+                    next_view_model = response.next_view_model[0]
+                    if next_view_model == Catalogs.ViewModelCatalog.Quit.value[0]:
                         self.active_view_models[current_view_model].disable()
-                        self.previous_view_model, self.current_view_model = self.current_view_model, next_view_model
+                        self.previous_view_model, self.current_view_model = self.current_view_model, response.next_view_model
                         self.is_ready = False
                         self.logger.info("Quit")
-                    elif tmp in self.view_model_map:
-                        if self._activate_view_model(next_view_model):
-                            self._check_di_models_is_ready(tmp)
-                            if self._check_view_model_is_ready(tmp):
+                    elif next_view_model in self.view_model_map:
+                        if self._activate_view_model(response.next_view_model):
+                            self._check_di_models_is_ready(next_view_model)
+                            if self._check_view_model_is_ready(next_view_model):
                                 self.active_view_models[current_view_model].disable()
-                                self.previous_view_model, self.current_view_model = self.current_view_model, next_view_model
+                                self.previous_view_model, self.current_view_model = self.current_view_model, response.next_view_model
                                 self.active_view_models[self.current_view_model[0]].enable()
                                 self.logger.info(f"Switch {self.previous_view_model[0]} to {self.current_view_model[0]}")
                             else:
-                                self.logger.warning(f"{tmp} is not ready")
+                                self.logger.warning(f"{next_view_model} is not ready")
                                 self.system_message = "Switch view failed"
                         else:
                             self.system_message = "Switch view failed"
                     else:
-                        self.logger.error(f"Unexpected next_view_model: {next_view_model}")
+                        self.logger.error(f"Unexpected next_view_model: {response.next_view_model}")
                         self.is_ready = False
                 self.current_command = ""
             else:
@@ -175,7 +174,7 @@ class TestController(ControllerTemplate):
                 input_buffer = self.input_buffer,
                 system_message = self.system_message
             )
-            self.active_view_models[current_view_model].frame_router(request)
+            self.active_view_models[current_view_model].frame(request)
             if not self._check_view_model_is_ready(current_view_model):
                 self.is_ready = False
             self.system_message = ""

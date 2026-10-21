@@ -38,7 +38,7 @@ class ViewModelTemplate():
         try:
             self.current_view.__exit__(exc_type, exc, tb)
         except Exception as e:
-            self.logger.warning(f"Close {self.current_view_model[1]} failed: {e}")
+            self.logger.warning(f"Exit {self.current_view_model[1]} failed: {e}")
         self.is_ready = False
         self.logger.debug("__exit__")
 
@@ -60,7 +60,7 @@ class ViewModelTemplate():
     def disable(self) -> None:
         self.logger.debug("Disabled")
 
-    def tick_router(self, request: SimpleNamespace) -> SimpleNamespace|None:
+    def tick(self, request: SimpleNamespace) -> SimpleNamespace|None:
         if self.current_page in self.page_map:
             return self.page_map[self.current_page][0](request)
         else:
@@ -68,7 +68,7 @@ class ViewModelTemplate():
             self.is_ready = False
             return None
 
-    def frame_router(self, request: SimpleNamespace) -> None:
+    def frame(self, request: SimpleNamespace) -> None:
         if self.current_page in self.page_map:
             self.page_map[self.current_page][1](request)
         else:

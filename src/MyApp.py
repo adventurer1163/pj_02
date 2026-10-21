@@ -102,7 +102,7 @@ class MyApp():
                 except ImportError:
                     self.logger.exception(f"Import {current_controller} failed")
                 except Exception:
-                    self.logger.exception(f"Unexpected error in {current_controller}")
+                    self.logger.exception(f"Unexpected error: {current_controller}")
                 finally:
                     current_controller = ""
             else:
