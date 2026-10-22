@@ -84,8 +84,8 @@ class TestController(ControllerTemplate):
                         elif key == keyboard.Key.backspace:
                             self.input_buffer = self.input_buffer[:-1]
                             self.active_keys.discard(key)
-                        elif key == keyboard.Key.enter:
-                            self.current_command = self.input_buffer
+                        elif key in [keyboard.Key.enter, keyboard.Key.esc]:
+                            self.current_command = self.input_buffer if key == keyboard.Key.enter else "cmd_esc"
                             self.input_buffer = ""
                             while not self.input_queue.empty():
                                 try:

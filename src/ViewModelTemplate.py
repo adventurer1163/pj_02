@@ -81,13 +81,11 @@ class ViewModelTemplate():
             current_command = request.current_command
             next_view_model = self.current_view_model
             if self.edit_mode:
-                if self.hello_world_item != current_command:
+                if self.hello_world_item != current_command and current_command != "cmd_esc":
                     self.hello_world_item = current_command
-                    self.system_message = f"Change into \"{current_command}\""
+                    self.system_message = f"Edit text to \"{current_command}\""
                 else:
                     self.system_message = ""
-                for item in self.function_menu.values():
-                    item.is_active = True
                 self.edit_mode = False
             else:
                 current_command = current_command.lower()
@@ -99,8 +97,6 @@ class ViewModelTemplate():
                 else:
                     if current_command == "cmd_enter":
                         self.system_message = "Switch to edit mode"
-                        for item in self.function_menu.values():
-                            item.is_active = False
                         self.edit_mode = True
                     elif current_command in [f"cmd_{key}" for key in ["up", "down", "left", "right"]]:
                         self.system_message = "Coming soon"
@@ -123,7 +119,7 @@ class ViewModelTemplate():
                     input_buffer = (">>>", request.input_buffer) if self.edit_mode else ("", ""),
                     system_message = request.system_message if request.system_message else self.system_message,
                     hello_world_item = self.hello_world_item,
-                    function_menu = list(self.function_menu.values())
+                    function_menu = list(self.function_menu.values()) if not self.edit_mode else list(self.function_menu_edit.values())
                 )
                 if self.current_view.is_ready:
                     self.current_view.render(self.current_page, page_contents)
@@ -133,17 +129,23 @@ class ViewModelTemplate():
 
     def _new_function_menu(self) -> None:
         items = [
+            self._new_function_menu_item("Enter", "編輯"),
             self._new_function_menu_item("1", "Quit", Catalogs.ViewModelCatalog.Quit.value),
             self._new_function_menu_item("2", "結束程式", Catalogs.ViewModelCatalog.Quit.value)
         ]
         self.function_menu = {item.command.lower(): item for item in items}
 
-    def _new_function_menu_item(self, command: str="", text: str="", target: str="", is_active: bool=True) -> SimpleNamespace:
+        items = [
+            self._new_function_menu_item("Enter", "確認編輯"),
+            self._new_function_menu_item("Esc", "取消編輯")
+        ]
+        self.function_menu_edit = {item.command.lower(): item for item in items}
+
+    def _new_function_menu_item(self, command: str="", text: str="", target: tuple[str, str]=Catalogs.ViewModelCatalog.TestViewModel.value) -> SimpleNamespace:
         return SimpleNamespace(
             command = command,
             text = text,
-            target = target,
-            is_active = is_active
+            target = target
         )
 
 if __name__ == "__main__":

@@ -44,8 +44,7 @@ class ViewTemplate():
             sections.append([page_contents.hello_world_item])
             lines = []
             for item in page_contents.function_menu:
-                if item.is_active:
-                    lines.append(f"{item.command}: {item.text}")
+                lines.append(f"[{item.command}]: {item.text}")
             if lines:
                 sections.append(lines)
             if page_contents.system_message:
