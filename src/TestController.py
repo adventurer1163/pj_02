@@ -57,7 +57,7 @@ class TestController(ControllerTemplate):
         if self._check_model_is_ready(self.current_model):
             return self.active_models[self.current_model].get_tps()
         else:
-            self.logger.error(f"{self.current_model} is not ready")
+            self.logger.error(f"{self.current_model} not ready")
             self.is_ready = False
             return None
 
@@ -66,7 +66,7 @@ class TestController(ControllerTemplate):
         if self._check_model_is_ready(self.current_model):
             return self.active_models[self.current_model].get_fps()
         else:
-            self.logger.error(f"{self.current_model} is not ready")
+            self.logger.error(f"{self.current_model} not ready")
             self.is_ready = False
             return None
 
@@ -151,7 +151,7 @@ class TestController(ControllerTemplate):
                                 self.active_view_models[self.current_view_model[0]].enable()
                                 self.logger.info(f"Switch {self.previous_view_model[0]} to {self.current_view_model[0]}")
                             else:
-                                self.logger.warning(f"{next_view_model} is not ready")
+                                self.logger.warning(f"{next_view_model} not ready")
                                 self.system_message = "Switch view failed"
                         else:
                             self.system_message = "Switch view failed"
@@ -162,7 +162,7 @@ class TestController(ControllerTemplate):
             else:
                 self.is_ready = False
         else:
-            self.logger.error(f"{current_view_model} is not ready")
+            self.logger.error(f"{current_view_model} not ready")
             self.is_ready = False
 
     def frame(self) -> None:
@@ -180,7 +180,7 @@ class TestController(ControllerTemplate):
             self.system_message = ""
             self.should_render = False
         else:
-            self.logger.error(f"{current_view_model} is not ready")
+            self.logger.error(f"{current_view_model} not ready")
             self.is_ready = False
 
 if __name__ == "__main__":

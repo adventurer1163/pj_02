@@ -124,14 +124,13 @@ class ViewModelTemplate():
                 if self.current_view.is_ready:
                     self.current_view.render(self.current_page, page_contents)
                 else:
-                    self.logger.error(f"{self.current_view_model[0]} is not ready")
+                    self.logger.error(f"{self.current_view_model[0]} not ready")
                 self.is_ready = self.current_view.is_ready
 
     def _new_function_menu(self) -> None:
         items = [
             self._new_function_menu_item("Enter", "編輯"),
-            self._new_function_menu_item("1", "Quit", Catalogs.ViewModelCatalog.Quit.value),
-            self._new_function_menu_item("2", "結束程式", Catalogs.ViewModelCatalog.Quit.value)
+            self._new_function_menu_item("1", "結束程式", Catalogs.ViewModelCatalog.Quit.value)
         ]
         self.function_menu = {item.command.lower(): item for item in items}
 

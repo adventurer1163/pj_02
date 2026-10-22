@@ -40,9 +40,7 @@ class TestConfigModel():
             with open(self.config_file, "r", encoding="utf-8") as f:
                 config = json.load(f)
             try:
-                validated_config = self._validate_config(config)
-                if validated_config:
-                    self.config = validated_config
+                self.config = self._validate_config(config)
             except ValidationError as e:
                 self.logger.warning("Validate config failed")
                 self.logger.info("Reset config to defaults")
@@ -67,12 +65,11 @@ class TestConfigModel():
             self.logger.exception("Save config failed")
             self.is_ready = False
 
-    def _validate_config(self, config: dict) -> DefaultConfig|None:
+    def _validate_config(self, config: dict) -> DefaultConfig:
         """驗證 Config"""
         if "version" not in config:
-            self.logger.warning("Validate config failed")
-            self.logger.info("Reset config to defaults")
-            return None
+            self.logger.warning("version not found in config")
+            raise ValidationError()
         else:
             return DefaultConfig.model_validate(config)
 

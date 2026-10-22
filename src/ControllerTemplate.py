@@ -70,8 +70,8 @@ class ControllerTemplate():
 
     def _on_press(self, key) -> None:
         """偵測按下按鍵"""
-        current_pid = self._get_active_window_pid()
-        if current_pid == self.base_pid or (not self.base_pid and current_pid):
+        pid = self._get_active_window_pid()
+        if pid == self.base_pid or (not self.base_pid and pid):
             try:
                 self.input_queue.put(("P", key))
             except Exception:
@@ -79,8 +79,8 @@ class ControllerTemplate():
 
     def _on_release(self, key) -> None:
         """偵測放開按鍵"""
-        current_pid = self._get_active_window_pid()
-        if current_pid == self.base_pid or (not self.base_pid and current_pid):
+        pid = self._get_active_window_pid()
+        if pid == self.base_pid or (not self.base_pid and pid):
             try:
                 self.input_queue.put(("R", key))
             except Exception:
