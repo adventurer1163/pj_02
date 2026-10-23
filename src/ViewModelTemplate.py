@@ -128,17 +128,19 @@ class ViewModelTemplate():
                 self.is_ready = self.current_view.is_ready
 
     def _new_function_menu(self) -> None:
+        #   --------------------------------------------------
         items = [
             self._new_function_menu_item("Enter", "編輯"),
             self._new_function_menu_item("1", "結束程式", Catalogs.ViewModelCatalog.Quit.value)
         ]
         self.function_menu = {item.command.lower(): item for item in items}
-
+        #   --------------------------------------------------
         items = [
             self._new_function_menu_item("Enter", "確認編輯"),
             self._new_function_menu_item("Esc", "取消編輯")
         ]
         self.function_menu_edit = {item.command.lower(): item for item in items}
+        #   --------------------------------------------------
 
     def _new_function_menu_item(self, command: str="", text: str="", target: tuple[str, str]=Catalogs.ViewModelCatalog.TestViewModel.value) -> SimpleNamespace:
         return SimpleNamespace(
