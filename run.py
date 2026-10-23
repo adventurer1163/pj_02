@@ -22,15 +22,17 @@ if __name__ == "__main__":
         base_pid = None
     #   --------------------------------------------------
     if work_dir.exists():
-        tmp = str(work_dir)
-        if tmp not in sys.path:
-            sys.path.insert(0, tmp)
+        dir = str(work_dir)
+        if dir not in sys.path:
+            sys.path.insert(0, dir)
         try:
             from src.MyApp import MyApp
             with MyApp(work_dir, base_pid) as app:
-                app.engine()
+                #app.engine()
+                app.engine2()
         except Exception:
             traceback.print_exc()
             input("MyApp run failed, press [Enter] to exit.")
     else:
         input("work_dir does not exist, press [Enter] to exit.")
+    #   --------------------------------------------------

@@ -5,6 +5,7 @@ Python: 3.12.13
 """
 
 import ctypes
+import heapq
 import logging
 import queue
 import time
@@ -102,11 +103,68 @@ class MyApp():
                 except ImportError:
                     self.logger.exception(f"Import {current_controller} failed")
                 except Exception:
-                    self.logger.exception(f"Unexpected error in {current_controller}")
+                    self.logger.exception(f"Unexpected error: {current_controller}")
                 finally:
                     current_controller = ""
             else:
                 current_controller = ""
+
+    def engine2(self) -> None:
+        #   --------------------------------------------------
+        #   初始化 event_queue
+        event_queue = []
+        def book_event(interval, level, callback):
+            event_at = time.time_ns() + interval
+            heapq.heappush(event_queue, (event_at, level, callback))
+        #   --------------------------------------------------
+        current_controller = Catalogs.ControllerCatalog.TestController.value
+        while current_controller:
+            if current_controller == Catalogs.ControllerCatalog.TestController.value:
+                try:
+                    from src.TestController import TestController
+                    with TestController(self.work_dir, self.base_pid, self.logger.name) as controller:
+                        if controller.is_ready:
+                            event_queue.clear()
+                            tps = controller.get_tps()
+                            fps = controller.get_fps()
+                        if controller.is_ready:
+                            tick_interval = int(1e9) // tps
+                            frame_interval = int(1e9) // fps
+                            #   --------------------------------------------------
+                            #   設定事件
+                            def event_tick():
+                                controller.tick()
+                                book_event(tick_interval, 1, event_tick)
+
+                            def event_frame():
+                                if controller.should_render:
+                                    controller.frame()
+                                book_event(frame_interval, 2, event_frame)
+                            #   --------------------------------------------------
+                            book_event(0, 1, event_tick)
+                            book_event(0, 2, event_frame)
+                            while controller.is_ready:
+                                current_time = time.time_ns()
+                                while event_queue and event_queue[0][0] <= current_time:
+                                    _, _, callback = heapq.heappop(event_queue)
+                                    callback()
+                                if event_queue:
+                                    next_event_at = event_queue[0][0] - time.time_ns()
+                                    if controller.is_ready and next_event_at > int(2e6):
+                                        sleep_time = max(0, (next_event_at - int(1e6)) / 1e9)
+                                        time.sleep(sleep_time)
+                                else:
+                                    self.logger.error("event_queue is empty")
+                                    controller.is_ready = False
+                except ImportError:
+                    self.logger.exception(f"Import {current_controller} failed")
+                except Exception:
+                    self.logger.exception(f"Unexpected error: {current_controller}")
+                finally:
+                    current_controller = ""
+            else:
+                current_controller = ""
+        #   --------------------------------------------------
 
 if __name__ == "__main__":
     pass
