@@ -91,9 +91,8 @@ class ViewModelTemplate():
                 current_command = current_command.lower()
                 if current_command in self.function_menu:
                     target = self.function_menu[current_command]
-                    if target.is_active:
-                        next_view_model = target.target
-                        self.system_message = ""
+                    next_view_model = target.target
+                    self.system_message = ""
                 else:
                     if current_command == "cmd_enter":
                         self.system_message = "Switch to edit mode"
