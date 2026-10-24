@@ -78,7 +78,7 @@ class ViewTemplate():
                     char_width = 2 if unicodedata.east_asian_width(char) in ("F", "W") else 1
                     if current_width + char_width <= limit_width:
                         safe_cut_index = i + 1
-                        safe_cut_width = current_width + current_width
+                        safe_cut_width = current_width + char_width
                     if current_width + char_width > target_width:
                         truncated_text = text[:safe_cut_index]
                         pad = target_width - (safe_cut_width + 3)

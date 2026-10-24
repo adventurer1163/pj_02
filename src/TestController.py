@@ -52,7 +52,7 @@ class TestController(ControllerTemplate):
             Catalogs.ViewModelCatalog.TestViewModel.value[0]: TestViewModel
         }
 
-    def get_tps(self) -> None:
+    def get_tps(self) -> int|None:
         self.current_model = Catalogs.ModelCatalog.TestConfigModel.value
         if self._check_model_is_ready(self.current_model):
             return self.active_models[self.current_model].get_tps()
@@ -61,7 +61,7 @@ class TestController(ControllerTemplate):
             self.is_ready = False
             return None
 
-    def get_fps(self) -> None:
+    def get_fps(self) -> int|None:
         self.current_model = Catalogs.ModelCatalog.TestConfigModel.value
         if self._check_model_is_ready(self.current_model):
             return self.active_models[self.current_model].get_fps()
