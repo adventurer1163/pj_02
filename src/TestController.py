@@ -78,7 +78,7 @@ class TestController(ControllerTemplate):
                     if input_type == "P" and key not in self.active_keys:
                         self.active_keys.add(key)
                         if hasattr(key, "char") and key.char:
-                            self.input_queue += key.char
+                            self.input_buffer += key.char
                         elif key == keyboard.Key.space:
                             self.input_buffer += " "
                         elif key == keyboard.Key.backspace:

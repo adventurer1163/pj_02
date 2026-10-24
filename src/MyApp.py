@@ -28,8 +28,11 @@ class MyApp():
 
     def __exit__(self, exc_type, exc, tb) -> None:
         self.logger.debug("__exit__")
+        self.logger.removeHandler(self.queue_handler)
         if hasattr(self, "queue_listener"):
             self.queue_listener.stop()
+        self.queue_handler.close()
+        self.file_handler.close()
 
     def _setup_logger(self) -> None:
         """初始化 logger"""
@@ -40,21 +43,21 @@ class MyApp():
         if self.base_pid:
             timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
             log_file = log_dir / f"log_{timestamp}.log"
-            file_handler = logging.FileHandler(log_file, "a", encoding="utf-8", delay=True)
+            self.file_handler = logging.FileHandler(log_file, "a", encoding="utf-8", delay=True)
         else:
             log_file = log_dir / "log.log"
-            file_handler = logging.FileHandler(log_file, "w", encoding="utf-8", delay=True)
+            self.file_handler = logging.FileHandler(log_file, "w", encoding="utf-8", delay=True)
         formatter = logging.Formatter(
             "[%(asctime)s][%(levelname)s][%(name)s] %(message)s (%(filename)s:%(funcName)s:%(lineno)d)",
             datefmt="%Y-%m-%d %H:%M:%S"
         )
-        file_handler.setFormatter(formatter)
+        self.file_handler.setFormatter(formatter)
         log_queue = queue.Queue()
-        self.queue_listener = QueueListener(log_queue, file_handler)
+        self.queue_listener = QueueListener(log_queue, self.file_handler)
         self.queue_listener.start()
-        queue_handler = QueueHandler(log_queue)
-        queue_handler.setLevel(logging.DEBUG)
-        self.logger.addHandler(queue_handler)
+        self.queue_handler = QueueHandler(log_queue)
+        self.queue_handler.setLevel(logging.DEBUG)
+        self.logger.addHandler(self.queue_handler)
         self.logger.debug("__init__")
 
     def _enable_ansi_escape_sequences(self) -> None:
@@ -110,6 +113,7 @@ class MyApp():
                 current_controller = ""
 
     def engine2(self) -> None:
+        """Priority Queue Event Loop"""
         #   --------------------------------------------------
         #   初始化 event_queue
         event_queue = []
