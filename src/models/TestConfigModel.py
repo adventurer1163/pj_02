@@ -77,10 +77,10 @@ class TestConfigModel():
         else:
             return DefaultConfig.model_validate(config)
 
-    def get_tps(self) -> None:
+    def get_tps(self) -> int:
         return self.config.tps
 
-    def get_fps(self) -> None:
+    def get_fps(self) -> int:
         return self.config.fps
 
 if __name__ == "__main__":
