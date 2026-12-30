@@ -37,7 +37,7 @@ class ViewTemplate():
             self.logger.error(f"Unexpected page: {current_page}")
             self.is_ready = False
 
-    def _page_home(self, page_contents: SimpleNamespace) ->None:
+    def _page_home(self, page_contents: SimpleNamespace) -> None:
         try:
             sections = []
             sections.append([self.current_view])
